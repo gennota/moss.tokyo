@@ -4,28 +4,34 @@
    ============================================================ */
 
 :root {
-  --paper: #f4f1e8;        /* 和紙・生成り */
-  --paper-deep: #ece8db;   /* 土間の陰 */
-  --ink: #2b2b26;          /* 墨 */
-  --ink-soft: #55554c;     /* 薄墨 */
-  --moss: #4d5f45;         /* 苔 */
-  --moss-soft: #78876c;    /* 苔の若芽 */
+  --paper: #f2f0e3;        /* 和紙・生成り（やや苔寄りに洗練） */
+  --paper-deep: #e7e6d4;   /* 苔の気配を含む陰 */
+  --ink: #262621;          /* 墨 */
+  --ink-soft: #52524a;     /* 薄墨 */
+  --moss: #435a3b;         /* 苔（深め・主色） */
+  --moss-soft: #6f8162;    /* 苔の若芽 */
+  --moss-deep: #2d3e27;    /* 深苔（見出し・ロゴ用） */
   --earth: #8a7a63;        /* 土 */
-  --line: rgba(43, 43, 38, 0.18);
-  --line-soft: rgba(43, 43, 38, 0.09);
+  --line: rgba(38, 38, 33, 0.16);
+  --line-soft: rgba(38, 38, 33, 0.08);
+  --line-moss: rgba(67, 90, 59, 0.28);
+  --line-moss-soft: rgba(67, 90, 59, 0.14);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #191a16;      /* 夜の土間 */
-    --paper-deep: #14150f;
-    --ink: #d9d6c8;
-    --ink-soft: #9a9788;
-    --moss: #8fa37f;
-    --moss-soft: #6d7d61;
+    --paper: #15170f;      /* 夜の苔庭 */
+    --paper-deep: #10120b;
+    --ink: #dcd9c9;
+    --ink-soft: #a4a190;
+    --moss: #9fb88c;
+    --moss-soft: #7b8d6a;
+    --moss-deep: #bdd2a4;
     --earth: #a3927a;
-    --line: rgba(217, 214, 200, 0.22);
-    --line-soft: rgba(217, 214, 200, 0.10);
+    --line: rgba(220, 217, 201, 0.20);
+    --line-soft: rgba(220, 217, 201, 0.09);
+    --line-moss: rgba(159, 184, 140, 0.30);
+    --line-moss-soft: rgba(159, 184, 140, 0.14);
   }
 }
 
@@ -79,7 +85,7 @@ header {
 .site-mark {
   font-size: 15px;
   letter-spacing: 0.32em;
-  color: var(--ink);
+  color: var(--moss-deep);
 }
 .site-mark small {
   display: block;
@@ -102,7 +108,7 @@ nav.global a {
 }
 nav.global a:hover { color: var(--moss); }
 nav.global a[aria-current="page"] {
-  color: var(--ink);
+  color: var(--moss-deep);
   border-bottom-color: var(--moss);
 }
 
@@ -142,7 +148,7 @@ nav.global a[aria-current="page"] {
 
 /* ---- セクション ---- */
 section.block { padding-top: 88px; padding-bottom: 88px; }
-section.block + section.block { border-top: 1px solid var(--line-soft); }
+section.block + section.block { border-top: 1px solid var(--line-moss-soft); }
 
 .sec-label {
   font-size: 11px;
@@ -155,6 +161,7 @@ section.block + section.block { border-top: 1px solid var(--line-soft); }
   font-weight: 500;
   letter-spacing: 0.12em;
   margin-bottom: 40px;
+  color: var(--moss-deep);
 }
 .block p.body {
   font-size: 14.5px;
@@ -172,9 +179,9 @@ section.block + section.block { border-top: 1px solid var(--line-soft); }
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1px;
-  background: var(--line-soft);
-  border-top: 1px solid var(--line-soft);
-  border-bottom: 1px solid var(--line-soft);
+  background: var(--line-moss-soft);
+  border-top: 1px solid var(--line-moss-soft);
+  border-bottom: 1px solid var(--line-moss-soft);
 }
 .core-cell {
   background: var(--paper);
@@ -206,13 +213,13 @@ section.block + section.block { border-top: 1px solid var(--line-soft); }
 /* ---- 創作サイクル ---- */
 .cycle {
   list-style: none;
-  border-top: 1px solid var(--line-soft);
+  border-top: 1px solid var(--line-moss-soft);
 }
 .cycle li {
   display: flex;
   gap: 26px;
   padding: 22px 4px;
-  border-bottom: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-moss-soft);
   align-items: baseline;
 }
 .cycle .step-en {
@@ -235,9 +242,9 @@ section.block + section.block { border-top: 1px solid var(--line-soft); }
 }
 article.entry {
   padding: 56px 0;
-  border-top: 1px solid var(--line-soft);
+  border-top: 1px solid var(--line-moss-soft);
 }
-article.entry.is-last-visible { border-bottom: 1px solid var(--line-soft); }
+article.entry.is-last-visible { border-bottom: 1px solid var(--line-moss-soft); }
 .entry-meta {
   display: flex;
   align-items: baseline;
@@ -253,7 +260,7 @@ article.entry.is-last-visible { border-bottom: 1px solid var(--line-soft); }
 }
 .entry-meta .tag {
   color: var(--moss);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-moss);
   padding: 1px 10px;
   letter-spacing: 0.24em;
 }
@@ -263,6 +270,7 @@ article.entry.is-last-visible { border-bottom: 1px solid var(--line-soft); }
   font-weight: 500;
   letter-spacing: 0.1em;
   line-height: 1.9;
+  color: var(--moss-deep);
 }
 .entry .entry-body {
   margin-top: 20px;
@@ -285,11 +293,11 @@ article.entry.is-last-visible { border-bottom: 1px solid var(--line-soft); }
 .profile-table {
   width: 100%;
   border-collapse: collapse;
-  border-top: 1px solid var(--line-soft);
+  border-top: 1px solid var(--line-moss-soft);
 }
 .profile-table th, .profile-table td {
   padding: 18px 6px;
-  border-bottom: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-moss-soft);
   font-size: 14px;
   text-align: left;
   vertical-align: top;
@@ -304,7 +312,7 @@ article.entry.is-last-visible { border-bottom: 1px solid var(--line-soft); }
   white-space: nowrap;
 }
 .statement {
-  border: 1px solid var(--line-soft);
+  border: 1px solid var(--line-moss-soft);
   padding: 44px 36px;
   font-size: 16px;
   line-height: 2.4;
@@ -318,11 +326,11 @@ article.entry.is-last-visible { border-bottom: 1px solid var(--line-soft); }
 }
 .principles {
   list-style: none;
-  border-top: 1px solid var(--line-soft);
+  border-top: 1px solid var(--line-moss-soft);
 }
 .principles li {
   padding: 16px 4px;
-  border-bottom: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-moss-soft);
   font-size: 13.5px;
   color: var(--ink);
 }
@@ -335,9 +343,9 @@ article.entry.is-last-visible { border-bottom: 1px solid var(--line-soft); }
 /* ---- リンク ---- */
 .links-list {
   list-style: none;
-  border-top: 1px solid var(--line-soft);
+  border-top: 1px solid var(--line-moss-soft);
 }
-.links-list li { border-bottom: 1px solid var(--line-soft); }
+.links-list li { border-bottom: 1px solid var(--line-moss-soft); }
 .links-list a, .links-list .pending {
   display: flex;
   align-items: baseline;
@@ -457,7 +465,7 @@ footer .copyright {
   gap: 8px 20px;
   margin-top: 64px;
   padding-top: 40px;
-  border-top: 1px solid var(--line-soft);
+  border-top: 1px solid var(--line-moss-soft);
 }
 .pager button {
   background: none;
